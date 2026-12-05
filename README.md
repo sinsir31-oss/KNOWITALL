@@ -19,6 +19,19 @@ npm run demo
 
 The demo counts words, pauses for approval, then writes a mock note into local memory and prints a receipt. **It never calls an AI provider or production system.**
 
+## Generate speech with ElevenLabs
+
+The separate speech example sends the text you supply to ElevenLabs v4 and saves an MP3. It requires an internet connection and uses your ElevenLabs account credits.
+
+Install the SDK and make `ELEVENLABS_API_KEY` available in your shell environment before running the example.
+
+```bash
+npm install --no-save --package-lock=false @elevenlabs/elevenlabs-js@2.81.0
+npm run speak -- "Built to Help. Built to Last." knowitall-speech.mp3
+```
+
+The example uses the George voice by default. Set `ELEVENLABS_VOICE_ID` to select a different voice. Run `npm run speak -- --help` for the command syntax.
+
 ## What developers can build on
 
 | Component | Location | What it teaches |
@@ -26,6 +39,7 @@ The demo counts words, pauses for approval, then writes a mock note into local m
 | KIA profile utility | [`src/profiles.mjs`](src/profiles.mjs) | Input validation and separating context from authority |
 | Task runner | [`src/task-runner.mjs`](src/task-runner.mjs) | Scoped tasks, fixed adapters, approval gates and execution state |
 | Runnable demonstration | [`examples/quickstart.mjs`](examples/quickstart.mjs) | End-to-end offline workflow with example receipts |
+| Speech example | [`examples/elevenlabs-speech.mjs`](examples/elevenlabs-speech.mjs) | Converting text to an MP3 with ElevenLabs v4 |
 | Automated tests | [`test/`](test/) | Ownership separation, approval enforcement and failures |
 | First-project tutorial | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | Clone, run and extend your first adapter |
 | Architecture and limits | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Understand what is simulated versus what requires production systems |
