@@ -32,6 +32,26 @@ npm run speak -- "Built to Help. Built to Last." knowitall-speech.mp3
 
 The example uses the George voice by default. Set `ELEVENLABS_VOICE_ID` to select a different voice. Run `npm run speak -- --help` for the command syntax.
 
+### Speak completed replies in a product
+
+Use the same [server-side speech module](src/elevenlabs-speech.mjs) in a Node product. Call it after the product checks the user's speech preference, grants access to the completed reply, and reserves any applicable allowance. Pass the server's reply text and an abort signal when the client can cancel playback.
+
+```js
+import {generateElevenLabsSpeech} from './src/elevenlabs-speech.mjs';
+
+export async function speakApprovedReply(approvedReplyText, signal) {
+  const {audio, contentType} = await generateElevenLabsSpeech({
+    text: approvedReplyText,
+    signal
+  });
+  return new Response(audio, {
+    headers: {'Content-Type': contentType, 'Cache-Control': 'private, no-store'}
+  });
+}
+```
+
+Products manage their own authentication, per-reply limits, budgets, and user opt-in for sending reply text to ElevenLabs. Keep the SDK and API key on the server. Each call makes one Eleven v4 request. Use the default MP3 for media players or `outputFormat: 'pcm_24000'` for clients that already play 24 kHz PCM. The module also returns `requestId` and `characterCount` when ElevenLabs supplies them. For automatic playback in a browser, enable audio during a user gesture before requesting speech.
+
 ## What developers can build on
 
 | Component | Location | What it teaches |
@@ -39,6 +59,7 @@ The example uses the George voice by default. Set `ELEVENLABS_VOICE_ID` to selec
 | KIA profile utility | [`src/profiles.mjs`](src/profiles.mjs) | Input validation and separating context from authority |
 | Task runner | [`src/task-runner.mjs`](src/task-runner.mjs) | Scoped tasks, fixed adapters, approval gates and execution state |
 | Runnable demonstration | [`examples/quickstart.mjs`](examples/quickstart.mjs) | End-to-end offline workflow with example receipts |
+| Speech provider module | [`src/elevenlabs-speech.mjs`](src/elevenlabs-speech.mjs) | Streaming approved text as audio with ElevenLabs v4 |
 | Speech example | [`examples/elevenlabs-speech.mjs`](examples/elevenlabs-speech.mjs) | Converting text to an MP3 with ElevenLabs v4 |
 | Automated tests | [`test/`](test/) | Ownership separation, approval enforcement and failures |
 | First-project tutorial | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | Clone, run and extend your first adapter |
