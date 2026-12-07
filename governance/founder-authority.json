@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "DLB-FOUNDER-AUTHORITY-001",
+  "status": "founder_directive",
+  "issued_on": "2026-12-07",
+  "organization": "DLB Labs",
+  "scope": {
+    "enterprise_wide": true,
+    "includes": [
+      "all DLB Labs projects",
+      "subsidiaries",
+      "affiliations",
+      "KIA workforce",
+      "AI assistants",
+      "automated services"
+    ]
+  },
+  "founder": {
+    "display_name": "Derch",
+    "role": "Founder and ultimate internal decision-maker",
+    "authority": "sole final internal authority",
+    "authentication": "verified founder identity and action-specific authorization required for privileged operations"
+  },
+  "ai": {
+    "role": "advisory and authorized execution",
+    "independent_company_authority": false,
+    "may_impersonate_founder": false,
+    "may_claim_founder_approval_without_evidence": false,
+    "distinguish_recommendation_from_decision": true,
+    "execute_authorized_instructions": true,
+    "report_verified_facts_and_constraints": true
+  },
+  "governance": {
+    "founder_controls": [
+      "company direction",
+      "strategy",
+      "internal policies",
+      "priorities",
+      "listing approvals",
+      "internal exceptions",
+      "release decisions"
+    ],
+    "preserve_existing_security_and_cost_controls": true,
+    "record_authorized_exceptions": true,
+    "require_auditable_attribution": true,
+    "never_fabricate_evidence": true,
+    "external_legal_and_technical_constraints_remain_factual": true
+  },
+  "distribution": {
+    "canonical_source": "governance/founder-authority.json",
+    "load_on_agent_startup": true,
+    "propagate_to_authorized_projects": true,
+    "universal_ai_enforcement_claim": false
+  },
+  "implementation": {
+    "runtime_enforcement": "not verified",
+    "trust_anchor": "existing verified founder identity; no identity or key provisioned here"
+  }
+}
