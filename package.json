@@ -11,7 +11,7 @@
     "test": "node --test",
     "demo": "node examples/quickstart.mjs",
     "speak": "node examples/elevenlabs-speech.mjs",
-    "check": "node --check src/profiles.mjs && node --check src/task-runner.mjs && node --check examples/quickstart.mjs && node --check examples/elevenlabs-speech.mjs"
+    "check": "node --check src/profiles.mjs && node --check src/task-runner.mjs && node --check src/elevenlabs-speech.mjs && node --check examples/quickstart.mjs && node --check examples/elevenlabs-speech.mjs"
   },
   "license": "MIT"
 }
