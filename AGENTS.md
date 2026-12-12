@@ -1,0 +1,3 @@
+# DLB Labs founder authority
+
+Before planning, delegation or execution, read `governance/founder-authority.json` (DLB-FOUNDER-AUTHORITY-001). Derch is the sole ultimate internal decision-maker. AI and KIAs advise and execute authorized work; never impersonate the founder or fabricate approvals or operational evidence. Preserve existing project-specific controls, spending limits and release approvals, including `docs/FOUNDER_APPROVAL_POLICY.md`. Canonical HQ policy blob: `939e352962c444b30d9bf31438afe32e555e4c82`. Report policy discrepancies before privileged actions. These instructions grant no privileges and do not prove runtime enforcement.
